@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prem | Premium Video Editor & Motion Designer</title>
+    <meta name="description" content="Premium video editing, motion graphics, and post-production portfolio of Prem. Crafting high-engagement, conversion-optimized video edits for creators and brands.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    <!-- Spotlight background element for premium ambient glow -->
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow secondary"></div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-text">PREM</span>
+                <span class="logo-dot">.</span>
+                <span class="logo-tag">EDIT</span>
+            </a>
+            
+            <nav class="nav-menu">
+                <a href="#work" class="nav-link">Work</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#faq" class="nav-link">FAQs</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="availability-badge">
+                    <span class="pulse-dot"></span>
+                    <span class="badge-text">Available for June '26</span>
+                </div>
+                <a href="#contact" class="btn btn-primary btn-sm">Book a Call</a>
+                
+                <!-- Mobile Menu Button -->
+                <button class="mobile-nav-toggle" aria-label="Toggle Navigation">
+                    <span class="line"></span>
+                    <span class="line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay">
+        <nav class="mobile-nav-links">
+            <a href="#work" class="mobile-nav-link">Work</a>
+            <a href="#services" class="mobile-nav-link">Services</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#pricing" class="mobile-nav-link">Pricing</a>
+            <a href="#faq" class="mobile-nav-link">FAQs</a>
+            <a href="#contact" class="mobile-nav-link btn btn-primary">Book a Call</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-pretitle">
+                        <span class="mono-label">VIDEO EDITOR & MOTION ARTIST</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Transforming Raw Footage Into <span class="gradient-text">High-Conversion</span> Masterpieces.
+                    </h1>
+                    <p class="hero-description">
+                        Strategic visual storytelling that drives engagement, hooks viewers, and boosts retention. I create premium, scroll-stopping videos designed specifically to grow your audience and elevate your brand.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#work" class="btn btn-primary">Explore Work</a>
+                        <a href="#contact" class="btn btn-secondary">Let's Collaborate</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">49+</span>
+                            <span class="stat-label">Clients Worldwide</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">10M+</span>
+                            <span class="stat-label">Total Views Generated</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Retention Focused</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="video-preview-card glass-card">
+                        <div class="card-glow"></div>
+                        <div class="card-inner">
+                            <div class="video-container">
+                                <!-- Featured Video Element representing Hero Reel -->
+                                <video autoplay loop muted playsinline id="hero-bg-video">
+                                    <source src="./edited reels/broll reels/bunta reel 3 (Hero Reel).mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <div class="video-overlay-tint"></div>
+                            </div>
+                            <div class="preview-card-info">
+                                <span class="preview-badge">Featured Reel</span>
+                                <h3 class="preview-title" id="featured-title">Bunta Cinematic Cut</h3>
+                                <p class="preview-meta" id="featured-meta">Directing & Editing Portfolio Showreel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase / Work Section -->
+        <section id="work" class="showcase-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <span class="mono-label">PORTFOLIO</span>
+                        <h2 class="section-title">Selected Visual Craft</h2>
+                    </div>
+                    <p class="section-subtitle">
+                        Explore edited clips categorized by style and purpose. Hover to preview any clip, and click to view it in full screen.
+                    </p>
+                </div>
+
+                <!-- Tabs Filter -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-category="all">All Projects</button>
+                    <button class="tab-btn" data-category="motion graphics">Motion Graphics</button>
+                    <button class="tab-btn" data-category="instagram trending reels">Instagram Trending</button>
+                    <button class="tab-btn" data-category="marketing reels">Marketing Reels</button>
+                    <button class="tab-btn" data-category="basic scripted reels">Scripted Reels</button>
+                    <button class="tab-btn" data-category="broll reels">B-Roll Reels</button>
+                    <button class="tab-btn" data-category="cinematic">Cinematic</button>
+                    <button class="tab-btn" data-category="voice over edits">Voice Over</button>
+                </div>
+
+                <!-- Showcase Carousel Wrapper -->
+                <div class="showcase-carousel-wrapper">
+                    <!-- Navigation Arrows -->
+                    <button class="carousel-nav-btn prev" aria-label="Previous Slide">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <button class="carousel-nav-btn next" aria-label="Next Slide">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+
+                    <!-- Showcase Tracks -->
+                    <div class="showcase-track-container" id="showcase-track">
+                        <!-- Video cards will be injected dynamically via script.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="mono-label">EXPERT CAPABILITIES</span>
+                    <h2 class="section-title">Post-Production Services That Convert</h2>
+                    <p class="section-subtitle mx-auto">
+                        High-end video services tailored for high-growth brands, content creators, and marketing campaigns.
+                    </p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card glass-card">
+                        <div class="service-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-glow-svg"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                        </div>
+                        <h3 class="service-card-title">Retaining Video Editing</h3>
+                        <p class="service-card-desc">
+                            Professional pacing, strategic jump cuts, seamless transitions, and story-driven structuring designed to maximize audience watch time and retention.
+                        </p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card glass-card">
+                        <div class="service-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-glow-svg"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 6v6l4 2"></path></svg>
+                        </div>
+                        <h3 class="service-card-title">Motion Graphics & VFX</h3>
+                        <p class="service-card-desc">
+                            Premium animations, kinetic typography, tracking callouts, visual infographics, and customized assets that explain complex topics beautifully.
+                        </p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card glass-card">
+                        <div class="service-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-glow-svg"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v1a7 7 0 0 1-14 0v-1"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                        </div>
+                        <h3 class="service-card-title">Sound Design & Voiceovers</h3>
+                        <p class="service-card-desc">
+                            Multi-layered ambient soundscapes, heavy risers, hits, wooshes, vocal mastering, noise reduction, and rhythmic audio sync that doubles impact.
+                        </p>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card glass-card">
+                        <div class="service-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-glow-svg"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                        </div>
+                        <h3 class="service-card-title">Color Grading & Styling</h3>
+                        <p class="service-card-desc">
+                            Cinematic color correction, custom LUT development, lighting matching, and style adjustments that evoke the exact mood and feel of your brand.
+                        </p>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="service-card glass-card">
+                        <div class="service-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-glow-svg"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                        </div>
+                        <h3 class="service-card-title">YouTube & Social Hooks</h3>
+                        <p class="service-card-desc">
+                            Crafting high-intensity first 5-seconds of videos, visual teasers, loop integration, and dynamic subtitles to ensure high click-through rates and minimal drops.
+                        </p>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="service-card glass-card">
+                        <div class="service-icon-wrap">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="accent-glow-svg"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                        </div>
+                        <h3 class="service-card-title">Editing Workflows</h3>
+                        <p class="service-card-desc">
+                            Consulting on automated raw file backups, proxy-generation setups, shared templates, and organized client delivery pipelines for speedy turnarounds.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Experience Section -->
+        <section id="about" class="about-section">
+            <div class="section-container">
+                <div class="about-layout">
+                    <div class="about-info">
+                        <span class="mono-label">CREATIVE MIND</span>
+                        <h2 class="section-title">Designing Experiences that Connect.</h2>
+                        <p class="about-paragraph">
+                            I began video editing as a passion project, experimenting with cuts and rhythms. That curiosity evolved into a professional career once I discovered how powerful video can be when combined with human psychology, pacing, and visual design.
+                        </p>
+                        <p class="about-paragraph text-muted">
+                            I focus on creating high-impact visual structures. Whether it's a 60-second marketing reel, a complex motion graphics explainer, or a full cinematic brand trailer, my goal is to keep the audience hooked from frame one. I pay extreme attention to sound design, color consistency, and retention metrics.
+                        </p>
+                        <div class="tech-stack-wrap">
+                            <span class="stack-title">Production Ecosystem</span>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Premiere Pro</span>
+                                <span class="tech-tag">After Effects</span>
+                                <span class="tech-tag">DaVinci Resolve</span>
+                                <span class="tech-tag">Photoshop</span>
+                                <span class="tech-tag">Illustrator</span>
+                                <span class="tech-tag">Audition</span>
+                                <span class="tech-tag">Figma</span>
+                                <span class="tech-tag">Trello</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-timeline">
+                        <h3 class="timeline-heading">Professional Journey</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">Mar - May 2026</span>
+                                    <h4 class="timeline-title">Lead Motion Editor</h4>
+                                    <p class="timeline-org">Pravika Design Studio & GGC Logistics</p>
+                                    <p class="timeline-desc">Managed social media video campaigns, motion assets, and commercial trailers, leading to a 40% increase in brand reach.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">Jan - Feb 2026</span>
+                                    <h4 class="timeline-title">Commercial Video Editor</h4>
+                                    <p class="timeline-org">7 Ocean Fitness & Aquastrix Mfg.</p>
+                                    <p class="timeline-desc">Designed high-energy advertisement reels and promo sequences which increased conversion rates by 27% and client walk-ins.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <span class="timeline-date">2025</span>
+                                    <h4 class="timeline-title">Freelance Video Specialist</h4>
+                                    <p class="timeline-org">Global Content Creators & Tech Startups</p>
+                                    <p class="timeline-desc">Edited social reels, automated video assets, structured YouTube visual cuts, and synced dynamic subtitles in multiple languages.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="pricing-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="mono-label">TRANSPARENT PRICING</span>
+                    <h2 class="section-title">Simple rates. Unlimited value.</h2>
+                    <p class="section-subtitle mx-auto">
+                        No hidden surprises. Choose between a full creative retainer for ongoing video requirements or a fixed project rate.
+                    </p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Pricing Card 1 -->
+                    <div class="pricing-card glass-card">
+                        <div class="pricing-badge">Ongoing Scaling</div>
+                        <h3 class="pricing-title">Monthly Editing Retainer</h3>
+                        <p class="pricing-desc">Perfect for brands and creators requiring constant high-quality video content and speedy deliveries.</p>
+                        <div class="pricing-price-wrap">
+                            <span class="currency">$</span>
+                            <span class="price">2,499</span>
+                            <span class="period">/ month</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><span class="check-icon">✓</span> Up to 15 Reels/Tiktoks per month</li>
+                            <li><span class="check-icon">✓</span> Custom Motion Graphics & Subtitles</li>
+                            <li><span class="check-icon">✓</span> Dedicated Trello Workflow Board</li>
+                            <li><span class="check-icon">✓</span> Average 48-hour delivery turnaround</li>
+                            <li><span class="check-icon">✓</span> Unlimited Revisions</li>
+                            <li><span class="check-icon">✓</span> Cancel or pause subscription anytime</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary btn-block">Get Started</a>
+                    </div>
+
+                    <!-- Pricing Card 2 -->
+                    <div class="pricing-card glass-card featured">
+                        <div class="pricing-badge accent">High Impact</div>
+                        <h3 class="pricing-title">Single Project Scope</h3>
+                        <p class="pricing-desc">Perfect for commercial campaigns, flagship brand launch videos, or cinematic trailer sequences.</p>
+                        <div class="pricing-price-wrap">
+                            <span class="price-placeholder">Custom Quote</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><span class="check-icon">✓</span> Clearly defined script & storyboard</li>
+                            <li><span class="check-icon">✓</span> Custom Cinematic Color Grading & Mix</li>
+                            <li><span class="check-icon">✓</span> Dynamic VFX / CGI assets integration</li>
+                            <li><span class="check-icon">✓</span> 3 full rounds of detailed revisions</li>
+                            <li><span class="check-icon">✓</span> Fixed delivery timeline & milestone updates</li>
+                            <li><span class="check-icon">✓</span> Full source file transfer (PrPro/DaVinci)</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-secondary btn-block">Get a Quote</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Slider Section -->
+        <section class="testimonial-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="mono-label">TESTIMONIALS</span>
+                    <h2 class="section-title">Client Approvals</h2>
+                </div>
+
+                <div class="testimonial-slider-wrap">
+                    <div class="testimonial-track-container" id="testimonial-track">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide active">
+                            <p class="testimonial-text">
+                                "Working with Prem was an absolute game changer. He took our raw product videos and crafted social media hooks that literally increased our marketing CTR by 40% in just two weeks. His sense of timing and music synchronization is unbelievable."
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="author-name">Gurdeep Gill</span>
+                                <span class="author-title">Founder - GGC Logistics</span>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide">
+                            <p class="testimonial-text">
+                                "Prem designed and edited all our interior architecture walk-throughs. The final clips look incredibly high-end, utilizing micro-motion graphics that make our blueprints look alive. He delivers on time, every single time."
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="author-name">Radhika Saini</span>
+                                <span class="author-title">Founder - Pravika Design Studio</span>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide">
+                            <p class="testimonial-text">
+                                "Our fitness reels noticed a huge spike in retention because of Prem's editing style. He adds snappy transitions and visual highlights right at the moments our viewers get distracted. Highly recommended for creators!"
+                            </p>
+                            <div class="testimonial-author">
+                                <span class="author-name">Ajeet Singh</span>
+                                <span class="author-title">Founder - 7 Ocean Gym</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide Controls -->
+                    <div class="testimonial-dots" id="testimonial-dots">
+                        <!-- Dots will be added dynamically by script.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="section-container">
+                <div class="section-header text-center">
+                    <span class="mono-label">QUESTIONS</span>
+                    <h2 class="section-title">FAQs</h2>
+                    <p class="section-subtitle mx-auto">Common questions creators and brands ask about working together.</p>
+                </div>
+
+                <div class="faq-list">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">
+                            <span class="faq-question">What is your turnaround time for edits?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>For standard short-form reels (9:16), the average turnaround is 24 to 48 hours. For complex, cinematic commercials or detailed explainer guides (16:9), it usually takes between 3 to 7 working days, depending on the project scope and graphic complexity.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">
+                            <span class="faq-question">Can you handle large raw footage files (e.g., ProRes or RAW)?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, absolutely. I work with high-bitrate codecs from Sony, RED, and Blackmagic cameras daily. Clients typically upload raw footage via Google Drive, Dropbox, or Frame.io, and I set up lightweight editing proxies to guarantee quick edits and smooth feedback cycles.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">
+                            <span class="faq-question">How does the monthly subscription service work?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Once you subscribe, you receive access to a dedicated Trello/Notion board where you can submit video requests. You can upload scripts, links to raw footage, and brand guidelines. I work on one video at a time, delivering drafts every 48 hours. Once approved, we move directly to the next. You can pause or cancel your subscription whenever your content schedule slows down.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">
+                            <span class="faq-question">What audio assets do you use? Are they copyright-free?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>I source audio from premium royalty-free catalogs like Epidemic Sound and Artlist, which covers copyright for commercials and personal channels. For trending reels, we can use trending audio templates directly from Instagram/TikTok to maximize algorithmic push.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="faq-item">
+                        <button class="faq-trigger">
+                            <span class="faq-question">What format do I receive my final video files in?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You will receive high-quality, web-optimized MP4 files (H.264 / H.265 codecs) at 1080p for short-form content (which is the maximum resolution for social media platforms) and 4K UHD if required. I also provide all raw timeline files (.prproj or DaVinci Archive) on project-scoped plans.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="section-container">
+                <div class="contact-card glass-card">
+                    <div class="contact-layout">
+                        <div class="contact-details">
+                            <span class="mono-label">GET IN TOUCH</span>
+                            <h2 class="section-title">Let's edit something incredible.</h2>
+                            <p class="contact-info-text">
+                                Have a video idea or an upcoming campaign? Fill out the quick form or book a direct meeting to align on your creative requirements.
+                            </p>
+                            <div class="contact-methods">
+                                <div class="contact-method">
+                                    <span class="method-label">Direct Email</span>
+                                    <a href="mailto:prem.edit.work@gmail.com" class="method-value">prem.edit.work@gmail.com</a>
+                                </div>
+                                <div class="contact-method">
+                                    <span class="method-label">Direct Scheduler</span>
+                                    <a href="#" class="method-value">Calendly.com/prem-edit</a>
+                                </div>
+                                <div class="contact-method">
+                                    <span class="method-label">Socials</span>
+                                    <div class="social-links">
+                                        <a href="#" class="social-link">Instagram</a>
+                                        <a href="#" class="social-link">YouTube</a>
+                                        <a href="#" class="social-link">LinkedIn</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-form-wrap">
+                            <form id="portfolio-contact-form" class="portfolio-form" action="#" method="POST">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" id="name" name="name" class="form-input" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="project-type" class="form-label">Project Type</label>
+                                        <select id="project-type" name="project-type" class="form-input" required>
+                                            <option value="reels">Short Form Reels (9:16)</option>
+                                            <option value="motion">Motion Graphics Explainer</option>
+                                            <option value="cinematic">Cinematic Campaign (16:9)</option>
+                                            <option value="monthly">Monthly Retainer Service</option>
+                                            <option value="other">Other Creative Work</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Project Details & Footages</label>
+                                    <textarea id="message" name="message" class="form-input" rows="4" placeholder="Tell me about your video, the assets you have, and your deadline..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Submit Project Request</button>
+                                <div id="form-message" class="form-status-message"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Lightbox / Video Modal Player -->
+    <div class="video-modal" id="video-modal">
+        <button class="modal-close" aria-label="Close Video Player">&times;</button>
+        <div class="modal-content">
+            <div class="modal-video-wrapper">
+                <!-- Main Modal Video Element -->
+                <video id="modal-video-player" controls playsinline controlslist="nodownload">
+                    <source src="" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <!-- Loading indicator -->
+                <div class="modal-loader"></div>
+            </div>
+            <div class="modal-info">
+                <span class="modal-category font-mono">Category</span>
+                <h3 class="modal-title">Video Name</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-text">PREM</span><span class="logo-dot">.</span><span class="logo-tag">EDIT</span>
+                </a>
+                <p class="footer-desc">Premium video editor and motion artist specializing in scroll-stopping post-production edits.</p>
+            </div>
+            <div class="footer-links-wrap">
+                <div class="footer-col">
+                    <span class="footer-col-title">Navigation</span>
+                    <a href="#work" class="footer-link">Work</a>
+                    <a href="#services" class="footer-link">Services</a>
+                    <a href="#about" class="footer-link">About</a>
+                    <a href="#pricing" class="footer-link">Pricing</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-col-title">Socials</span>
+                    <a href="#" class="footer-link">Instagram</a>
+                    <a href="#" class="footer-link">YouTube</a>
+                    <a href="#" class="footer-link">Behance</a>
+                    <a href="#" class="footer-link">LinkedIn</a>
+                </div>
+                <div class="footer-col">
+                    <span class="footer-col-title">Legal</span>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PREM.EDIT. All rights reserved. Designed for visual excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>

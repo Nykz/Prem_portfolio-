@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prem.Edit | Admin Control Panel</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-primary: 'Outfit', sans-serif;
+            --font-mono: 'Fragment Mono', monospace;
+            --bg-primary: #09090b;
+            --bg-secondary: #121214;
+            --bg-tertiary: #18181b;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.16);
+            --text-primary: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 40px rgba(79, 172, 254, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Glassmorphic Utilities */
+        .glass-card {
+            background: rgba(18, 18, 20, 0.6);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            white-space: nowrap;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #000;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--border-hover);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+        }
+
+        .btn-block {
+            display: flex;
+            width: 100%;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: 0.2s;
+            width: 100%;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        /* 1. Login View */
+        #login-view {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .login-logo span {
+            color: var(--accent-cyan);
+        }
+
+        .login-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .login-error {
+            color: #ef4444;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* 2. Main Dashboard View */
+        #dashboard-view {
+            display: none; /* Injected via auth check */
+        }
+
+        /* Header */
+        .dash-header {
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            padding: 1rem 0;
+        }
+
+        .dash-header-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dash-logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .dash-logo span {
+            color: var(--accent-cyan);
+        }
+
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .admin-badge {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Nav Tabs */
+        .dash-nav {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.5rem 0;
+        }
+
+        .dash-nav-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .dash-tab-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .dash-tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .dash-tab-btn.active {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* Container Content */
+        .dash-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: 3rem auto;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Grid for Video Manager */
+        .manager-layout {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 3rem;
+        }
+
+        .manager-sidebar {
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .panel-card {
+            padding: 2rem;
+        }
+
+        .panel-title {
+            font-size: 1.25rem;
+            font-weight: 750;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Video List Table/Items */
+        .video-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .video-item {
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .video-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0; /* allows text truncation */
+        }
+
+        .video-item-title {
+            font-size: 1rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .video-item-path {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .video-item-cat {
+            font-size: 0.7rem;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-top: 4px;
+        }
+
+        .video-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .action-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .action-arrow:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--border-hover);
+        }
+
+        .action-arrow.disabled {
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .btn-trash {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-trash:hover {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: #ef4444;
+        }
+
+        /* Inbox/Messages Layout */
+        .message-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message-item {
+            padding: 2rem;
+        }
+
+        .msg-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .msg-sender-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .msg-sender-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .msg-sender-email {
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            margin-top: 2px;
+        }
+
+        .msg-meta-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .msg-date {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .msg-type {
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .msg-body {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            line-height: 1.6;
+            white-space: pre-wrap;
+            background: rgba(255, 255, 255, 0.01);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            margin-bottom: 1rem;
+        }
+
+        .msg-ip {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-dim);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+        }
+
+        .status-popup {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 100;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-popup.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .status-popup.success {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--status-green, #10b981);
+            color: var(--status-green, #10b981);
+        }
+
+        .status-popup.error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 991px) {
+            .manager-layout {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .manager-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. Authentication View -->
+    <section id="login-view">
+        <div class="login-card glass-card">
+            <div class="login-logo">PREM<span>.</span>EDIT</div>
+            <h1 class="login-title">Admin Console</h1>
+            <p class="login-subtitle">Provide your secure passphrase to modify portfolio configuration.</p>
+            
+            <form id="login-form">
+                <div class="form-group" style="text-align: left;">
+                    <label for="password" class="form-label">Passphrase</label>
+                    <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Access Console</button>
+            </form>
+            <div id="login-error-msg" class="login-error">Invalid Passphrase</div>
+        </div>
+    </section>
+
+    <!-- 2. Dashboard View -->
+    <section id="dashboard-view">
+        <header class="dash-header">
+            <div class="dash-header-container">
+                <a href="#" class="dash-logo">PREM<span>.</span>EDIT</a>
+                <div class="header-meta">
+                    <span class="admin-badge">SYSTEM CONTROL</span>
+                    <button id="logout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="dash-nav">
+            <div class="dash-nav-container">
+                <button class="dash-tab-btn active" data-tab="videos">Video Manager</button>
+                <button class="dash-tab-btn" data-tab="messages">Client Inbox (<span id="inbox-count">0</span>)</button>
+            </div>
+        </nav>
+
+        <main class="dash-content">
+            <!-- Tab Video Manager -->
+            <div class="tab-pane active" id="tab-videos">
+                <div class="manager-layout">
+                    <!-- Form side panel -->
+                    <div class="manager-sidebar">
+                        <div class="panel-card glass-card">
+                            <h2 class="panel-title">Add Showcase Video</h2>
+                            <form id="add-video-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="vid-title">Video Title</label>
+                                    <input type="text" id="vid-title" class="form-input" placeholder="e.g. Bunta Cinematic Edit" required>
+                                </div>
+                                <div class="form-row" style="display: grid; grid-template-columns: 1fr; gap: 0.5rem; margin-bottom: 1.25rem;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label" for="vid-category">Showcase Category</label>
+                                        <select id="vid-category" class="form-input" style="appearance: none; background: rgba(255,255,255,0.02) url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23a1a1aa\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><polyline points=\'6 9 12 15 18 9\'></polyline></svg>\') no-repeat right 1rem center; background-size: 0.9rem;" required>
+                                            <option value="motion graphics" selected>Motion Graphics</option>
+                                            <option value="instagram trending reels">Instagram Trending</option>
+                                            <option value="marketing reels">Marketing Reels</option>
+                                            <option value="basic scripted reels">Scripted Reels</option>
+                                            <option value="broll reels">B-Roll Reels</option>
+                                            <option value="cinematic">Cinematic (16:9)</option>
+                                            <option value="voice over edits">Voice Over</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="vid-path">Relative File Path</label>
+                                    <input type="text" id="vid-path" class="form-input" placeholder="e.g. ./edited reels/motion graphics/reel.mp4" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="vid-desc">Short Description</label>
+                                    <input type="text" id="vid-desc" class="form-input" placeholder="e.g. Kinetic typography animation synced to beat">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Add to Showcase</button>
+                            </form>
+                        </div>
+
+                        <!-- Featured Reel Setting Panel -->
+                        <div class="panel-card glass-card" style="margin-top: 1.5rem;">
+                            <h2 class="panel-title">Featured Hero Reel</h2>
+                            <form id="featured-reel-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="feat-title">Featured Title</label>
+                                    <input type="text" id="feat-title" class="form-input" placeholder="e.g. Bunta Cinematic Cut" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="feat-path">Relative File Path</label>
+                                    <input type="text" id="feat-path" class="form-input" placeholder="e.g. ./edited reels/broll reels/hero.mp4" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="feat-meta">Hero Subtext / Meta</label>
+                                    <input type="text" id="feat-meta" class="form-input" placeholder="e.g. Directing & Editing Portfolio Showreel">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Save Featured Reel</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Video list main panel -->
+                    <div class="manager-main">
+                        <div class="panel-card glass-card">
+                            <h2 class="panel-title">Active Showcases (<span id="videos-count">0</span>)</h2>
+                            <div class="video-list" id="videos-list-container">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Client Inbox -->
+            <div class="tab-pane" id="tab-messages">
+                <div class="panel-card glass-card">
+                    <h2 class="panel-title">Submitted Client Inquiries</h2>
+                    <div class="message-list" id="messages-list-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Status toast popup notifications -->
+    <div id="status-popup" class="status-popup">Notification message</div>
+
+    <script>
+        // Session and API handlers
+        const API_URL = 'admin_api.php';
+        let videosData = [];
+        let messagesData = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            checkAuth();
+            setupFormListeners();
+            setupTabNavigation();
+        });
+
+        // 1. Authentication check
+        function checkAuth() {
+            fetch(`${API_URL}?action=check_login`)
+                .then(res => {
+                    if (res.ok) {
+                        showDashboard();
+                    } else {
+                        showLogin();
+                    }
+                })
+                .catch(() => showLogin());
+        }
+
+        function showLogin() {
+            document.getElementById("login-view").style.display = "flex";
+            document.getElementById("dashboard-view").style.display = "none";
+        }
+
+        function showDashboard() {
+            document.getElementById("login-view").style.display = "none";
+            document.getElementById("dashboard-view").style.display = "block";
+            loadData();
+        }
+
+        // 2. Load panel data from server
+        function loadData() {
+            // Fetch messages first (auth required)
+            fetch(`${API_URL}?action=get_messages`)
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        messagesData = res.data;
+                        renderMessages();
+                    }
+                });
+
+            // Fetch videos directly from JSON file (public read is fine and fast)
+            fetch('data/videos.json?t=' + Date.now())
+                .then(res => res.json())
+                .then(data => {
+                    videosData = data;
+                    renderVideos();
+                })
+                .catch(err => {
+                    showToast("Failed to fetch videos.json: " + err.message, "error");
+                });
+
+            // Fetch featured reel directly from JSON file (public read is fine)
+            fetch('data/featured.json?t=' + Date.now())
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("feat-title").value = data.title || "";
+                    document.getElementById("feat-path").value = data.path || "";
+                    document.getElementById("feat-meta").value = data.meta || "";
+                })
+                .catch(err => {
+                    console.warn("Failed to fetch featured.json: ", err);
+                });
+        }
+
+        // 3. Render Videos list with Reorder (Shift) buttons
+        function renderVideos() {
+            const container = document.getElementById("videos-list-container");
+            document.getElementById("videos-count").textContent = videosData.length;
+            container.innerHTML = "";
+
+            if (videosData.length === 0) {
+                container.innerHTML = `<div class="empty-state">No videos in showcase. Add one to start.</div>`;
+                return;
+            }
+
+            videosData.forEach((vid, index) => {
+                const item = document.createElement("div");
+                item.className = "video-item glass-card";
+                
+                const prettyCat = mapCategoryName(vid.category);
+                const isFirst = index === 0;
+                const isLast = index === videosData.length - 1;
+
+                item.innerHTML = `
+                    <div class="video-info">
+                        <span class="video-item-title">${escapeHTML(vid.title)}</span>
+                        <span class="video-item-path">${escapeHTML(vid.path)}</span>
+                        <span class="video-item-cat">${prettyCat}</span>
+                    </div>
+                    <div class="video-actions">
+                        <button class="action-arrow ${isFirst ? 'disabled' : ''}" onclick="shiftVideo(${index}, 'up')" title="Move Up">▲</button>
+                        <button class="action-arrow ${isLast ? 'disabled' : ''}" onclick="shiftVideo(${index}, 'down')" title="Move Down">▼</button>
+                        <button class="btn-trash" onclick="deleteVideo('${encodeURIComponent(vid.path)}')" title="Delete Showcase">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // 4. Render submitted contact Messages
+        function renderMessages() {
+            const container = document.getElementById("messages-list-container");
+            document.getElementById("inbox-count").textContent = messagesData.length;
+            container.innerHTML = "";
+
+            if (messagesData.length === 0) {
+                container.innerHTML = `<div class="empty-state">Your inbox is currently empty.</div>`;
+                return;
+            }
+
+            messagesData.forEach((msg) => {
+                const date = new Date(msg.timestamp).toLocaleString();
+                const item = document.createElement("div");
+                item.className = "message-item glass-card";
+                item.innerHTML = `
+                    <div class="msg-header">
+                        <div class="msg-sender-info">
+                            <span class="msg-sender-name">${escapeHTML(msg.name)}</span>
+                            <a href="mailto:${encodeURIComponent(msg.email)}" class="msg-sender-email">${escapeHTML(msg.email)}</a>
+                        </div>
+                        <div class="msg-meta-info">
+                            <span class="msg-date">${date}</span>
+                            <span class="msg-type">${mapProjectType(msg.project_type)}</span>
+                        </div>
+                    </div>
+                    <div class="msg-body">${escapeHTML(msg.message)}</div>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="msg-ip">Origin IP: ${msg.ip}</span>
+                        <button class="btn btn-danger btn-sm" onclick="deleteMessage('${msg.id}')">Delete Entry</button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // 5. Setup Action Handlers
+        function setupFormListeners() {
+            // Login Form
+            document.getElementById("login-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const pass = document.getElementById("password").value;
+                
+                const formData = new FormData();
+                formData.append("password", pass);
+
+                fetch(`${API_URL}?action=login`, {
+                    method: "POST",
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        showDashboard();
+                    } else {
+                        const err = document.getElementById("login-error-msg");
+                        err.style.display = "block";
+                        setTimeout(() => err.style.display = "none", 3000);
+                    }
+                })
+                .catch(() => {
+                    showToast("Server communication error.", "error");
+                });
+            });
+
+            // Logout Button
+            document.getElementById("logout-btn").addEventListener("click", () => {
+                fetch(`${API_URL}?action=logout`)
+                    .then(res => res.json())
+                    .then(res => {
+                        if (res.success) showLogin();
+                    });
+            });
+
+            // Add Video Form
+            document.getElementById("add-video-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const title = document.getElementById("vid-title").value.trim();
+                const cat = document.getElementById("vid-category").value;
+                const path = document.getElementById("vid-path").value.trim();
+                const desc = document.getElementById("vid-desc").value.trim();
+
+                const formData = new FormData();
+                formData.append("title", title);
+                formData.append("category", cat);
+                formData.append("path", path);
+                formData.append("desc", desc);
+
+                fetch(`${API_URL}?action=add_video`, {
+                    method: "POST",
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        showToast("Video showcase added successfully!", "success");
+                        document.getElementById("add-video-form").reset();
+                        videosData = res.data;
+                        renderVideos();
+                    } else {
+                        showToast(res.message, "error");
+                    }
+                })
+                .catch(() => showToast("Communication error adding video.", "error"));
+            });
+
+            // Featured Reel Form Submit
+            document.getElementById("featured-reel-form").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const title = document.getElementById("feat-title").value.trim();
+                const path = document.getElementById("feat-path").value.trim();
+                const meta = document.getElementById("feat-meta").value.trim();
+
+                const formData = new FormData();
+                formData.append("title", title);
+                formData.append("path", path);
+                formData.append("meta", meta);
+
+                fetch(`${API_URL}?action=update_featured`, {
+                    method: "POST",
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        showToast("Featured Hero Reel updated successfully!", "success");
+                    } else {
+                        showToast(res.message, "error");
+                    }
+                })
+                .catch(() => showToast("Communication error updating featured reel.", "error"));
+            });
+        }
+
+        // Delete Video Action
+        window.deleteVideo = function(pathEncoded) {
+            if (!confirm("Are you sure you want to delete this video from the showcase?")) return;
+
+            const path = decodeURIComponent(pathEncoded);
+            fetch(`${API_URL}?action=delete_video&path=${encodeURIComponent(path)}`)
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        showToast("Showcase video removed.", "success");
+                        videosData = res.data;
+                        renderVideos();
+                    } else {
+                        showToast(res.message, "error");
+                    }
+                })
+                .catch(() => showToast("Failed to communicate deletion request.", "error"));
+        };
+
+        // Shift Video Order Action
+        window.shiftVideo = function(index, direction) {
+            fetch(`${API_URL}?action=shift_video&index=${index}&direction=${direction}`)
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        videosData = res.data;
+                        renderVideos();
+                    } else {
+                        showToast(res.message, "error");
+                    }
+                })
+                .catch(() => showToast("Server error shifting index.", "error"));
+        };
+
+        // Delete Client Message Action
+        window.deleteMessage = function(id) {
+            if (!confirm("Remove this client message entry permanently?")) return;
+
+            fetch(`${API_URL}?action=delete_message&id=${id}`)
+                .then(res => res.json())
+                .then(res => {
+                    if (res.success) {
+                        showToast("Message deleted.", "success");
+                        messagesData = messagesData.filter(m => m.id !== id);
+                        renderMessages();
+                    } else {
+                        showToast(res.message, "error");
+                    }
+                })
+                .catch(() => showToast("Communication error deleting message.", "error"));
+        };
+
+        // Tab Navigation Controllers
+        function setupTabNavigation() {
+            const tabs = document.querySelectorAll(".dash-tab-btn");
+            const panes = document.querySelectorAll(".tab-pane");
+
+            tabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    tabs.forEach(t => t.classList.remove("active"));
+                    panes.forEach(p => p.classList.remove("active"));
+
+                    tab.classList.add("active");
+                    const paneId = "tab-" + tab.getAttribute("data-tab");
+                    document.getElementById(paneId).classList.add("active");
+                });
+            });
+        }
+
+        // Toast notifications
+        function showToast(text, type) {
+            const popup = document.getElementById("status-popup");
+            popup.textContent = text;
+            popup.className = `status-popup ${type} visible`;
+            setTimeout(() => {
+                popup.classList.remove("visible");
+            }, 4000);
+        }
+
+        // Helpers
+        function mapCategoryName(slug) {
+            const mapping = {
+                "basic scripted reels": "Scripted Reel",
+                "broll reels": "B-Roll Cut",
+                "cinematic": "Cinematic Film (16:9)",
+                "instagram trending reels": "Trending Reel",
+                "marketing reels": "Marketing Reel",
+                "motion graphics": "Motion Graphics",
+                "voice over edits": "Voiceover Sync"
+            };
+            return mapping[slug] || slug;
+        }
+
+        function mapProjectType(type) {
+            const mapping = {
+                "reels": "Short Form Reels (9:16)",
+                "motion": "Motion Graphics Explainer",
+                "cinematic": "Cinematic Campaign (16:9)",
+                "monthly": "Monthly Retainer Service",
+                "other": "Other Creative Work"
+            };
+            return mapping[type] || type;
+        }
+
+        function escapeHTML(str) {
+            if (!str) return "";
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag] || tag)
+            );
+        }
+    </script>
+</body>
+</html>

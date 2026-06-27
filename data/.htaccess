@@ -1,0 +1,11 @@
+# Secure sensitive database files by blocking direct public HTTP requests
+<Files "messages.json">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Prevent direct downloads of the directory config file
+<Files ".htaccess">
+    Order Allow,Deny
+    Deny from all
+</Files>
