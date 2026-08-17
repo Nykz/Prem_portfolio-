@@ -465,8 +465,8 @@ function initShowcase() {
       card.innerHTML = `
         <div class="card-inner">
           <div class="video-preview-wrap">
-            <video class="preview-video" loop muted playsinline preload="none">
-              <source src="${item.path}" type="video/mp4">
+            <video class="preview-video" loop muted playsinline preload="metadata">
+              <source src="${item.path}#t=0.001" type="video/mp4">
             </video>
             <div class="preview-overlay">
               <div class="play-icon-wrap">
@@ -572,6 +572,12 @@ function initShowcase() {
   modalClose.addEventListener("click", closeVideoModal);
   modal.addEventListener("click", (e) => {
     if (e.target === modal) {
+      closeVideoModal();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("active")) {
       closeVideoModal();
     }
   });
