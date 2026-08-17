@@ -12,18 +12,18 @@
         :root {
             --font-primary: 'Outfit', sans-serif;
             --font-mono: 'Fragment Mono', monospace;
-            --bg-primary: #f8fafc;
-            --bg-secondary: #ffffff;
-            --bg-tertiary: #f1f5f9;
-            --border-color: rgba(15, 23, 42, 0.08);
-            --border-hover: rgba(15, 23, 42, 0.16);
-            --text-primary: #0f172a;
-            --text-muted: #475569;
-            --accent-cyan: #4f46e5;
-            --accent-blue: #0284c7;
-            --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
-            --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.08);
+            --bg-primary: #09090b;
+            --bg-secondary: #121214;
+            --bg-tertiary: #18181b;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.16);
+            --text-primary: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 40px rgba(79, 172, 254, 0.1);
         }
 
         * {
@@ -48,7 +48,7 @@
 
         /* Glassmorphic Utilities */
         .glass-card {
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(18, 18, 20, 0.6);
             border: 1px solid var(--border-color);
             backdrop-filter: blur(12px);
             border-radius: 16px;
@@ -72,23 +72,23 @@
 
         .btn-primary {
             background: var(--accent-gradient);
-            color: #fff;
+            color: #000;
             box-shadow: var(--shadow-glow);
         }
 
         .btn-primary:hover {
             transform: translateY(-1px);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.25);
         }
 
         .btn-secondary {
-            background: rgba(15, 23, 42, 0.04);
+            background: rgba(255, 255, 255, 0.03);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
         }
 
         .btn-secondary:hover {
-            background: rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.06);
             border-color: var(--border-hover);
         }
 
@@ -124,7 +124,7 @@
         }
 
         .form-input {
-            background: rgba(15, 23, 42, 0.02);
+            background: rgba(255, 255, 255, 0.02);
             border: 1px solid var(--border-color);
             padding: 0.8rem 1rem;
             border-radius: 8px;
@@ -136,7 +136,7 @@
 
         .form-input:focus {
             border-color: var(--accent-cyan);
-            background: rgba(15, 23, 42, 0.04);
+            background: rgba(255, 255, 255, 0.04);
         }
 
         /* 1. Login View */
