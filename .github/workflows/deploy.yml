@@ -19,8 +19,8 @@ jobs:
         server: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        # Adjust target directory if your subdomain folder is different
-        server-dir: public_html/portfolio/
+        # Hostinger subdomain directory for premportfolio.codingtechnyks.com
+        server-dir: public_html/premportfolio/
         exclude: |
           **/.git*
           **/.git*/**
