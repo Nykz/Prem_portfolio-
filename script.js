@@ -402,12 +402,12 @@ function loadFeaturedReel() {
     })
     .then(data => {
       if (data.path) {
-        // Find existing source tag or set direct src
+        const encodedPath = encodeURI(data.path);
         let source = videoEl.querySelector("source");
         if (source) {
-          source.src = data.path;
+          source.src = encodedPath;
         } else {
-          videoEl.src = data.path;
+          videoEl.src = encodedPath;
         }
         titleEl.textContent = data.title;
         metaEl.textContent = data.meta;
@@ -462,11 +462,13 @@ function initShowcase() {
         card.classList.add("landscape");
       }
 
+      const encodedPath = encodeURI(item.path);
+
       card.innerHTML = `
         <div class="card-inner">
           <div class="video-preview-wrap">
             <video class="preview-video" loop muted playsinline preload="metadata">
-              <source src="${item.path}#t=0.001" type="video/mp4">
+              <source src="${encodedPath}#t=0.001" type="video/mp4">
             </video>
             <div class="preview-overlay">
               <div class="play-icon-wrap">
@@ -531,7 +533,7 @@ function initShowcase() {
   function openVideoModal(item) {
     modalVideo.pause();
     modalLoader.style.display = "block";
-    modalVideo.src = item.path;
+    modalVideo.src = encodeURI(item.path);
     modalTitle.textContent = item.title;
     modalCategory.textContent = getPrettyCategoryName(item.category);
     
