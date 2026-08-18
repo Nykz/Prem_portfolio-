@@ -403,9 +403,9 @@ function loadFeaturedReel() {
     .then(data => {
       if (data.vimeo_id) {
         container.innerHTML = `
-          <iframe src="https://player.vimeo.com/video/${data.vimeo_id}?autopause=0&autoplay=1&background=1&loop=1&muted=1&byline=0&title=0&portrait=0" 
-                  frameborder="0" allow="autoplay; fullscreen" allowfullscreen 
-                  style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;"></iframe>
+          <iframe src="https://player.vimeo.com/video/${data.vimeo_id}?dnt=1&title=0&byline=0&portrait=0&badge=0&color=00f2fe" 
+                  frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen 
+                  style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;"></iframe>
           <div class="video-overlay-tint"></div>
         `;
         titleEl.textContent = data.title;
@@ -463,14 +463,10 @@ function initShowcase() {
       card.innerHTML = `
         <div class="card-inner">
           <div class="video-preview-wrap">
-            <iframe src="https://player.vimeo.com/video/${vimeoId}?autopause=0&autoplay=1&background=1&loop=1&muted=1&byline=0&title=0&portrait=0" 
-                    frameborder="0" allow="autoplay; fullscreen" allowfullscreen 
-                    style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;border:none;object-fit:cover;"></iframe>
-            <div class="preview-overlay">
-              <div class="play-icon-wrap">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-              </div>
-            </div>
+            <iframe src="https://player.vimeo.com/video/${vimeoId}?dnt=1&title=0&byline=0&portrait=0&badge=0&color=00f2fe" 
+                    frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen 
+                    title="${item.title}"
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px 12px 0 0;"></iframe>
           </div>
           <div class="card-details">
             <span class="card-category">${getPrettyCategoryName(item.category)}</span>
