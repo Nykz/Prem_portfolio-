@@ -458,12 +458,14 @@ function initShowcase() {
         card.classList.add("landscape");
       }
 
-      const thumbUrl = item.thumbnail || `https://i.vimeocdn.com/video/2191361998-efecfc74c6d860d5dd70ed2beeeab3ac1ebfa7c20c02ec0ff10a88009dfac7a8-d_640x360`;
+      const vimeoId = item.vimeo_id || item.id || "1219224540";
 
       card.innerHTML = `
         <div class="card-inner">
           <div class="video-preview-wrap">
-            <img class="preview-thumbnail" src="${thumbUrl}" alt="${item.title}" loading="lazy">
+            <iframe src="https://player.vimeo.com/video/${vimeoId}?autopause=0&autoplay=1&background=1&loop=1&muted=1&byline=0&title=0&portrait=0" 
+                    frameborder="0" allow="autoplay; fullscreen" allowfullscreen 
+                    style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;border:none;object-fit:cover;"></iframe>
             <div class="preview-overlay">
               <div class="play-icon-wrap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
