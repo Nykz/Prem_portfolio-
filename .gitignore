@@ -5,14 +5,9 @@ package-lock.json
 # Ignore client database entries to prevent overwriting live submissions
 data/messages.json
 
-# Ignore files exceeding GitHub's 100MB per-file upload limit
-edited reels/instagram trending reels/indus flavour edited.mp4
-edited reels/instagram trending reels/moltbook sample.mp4
-edited reels/marketing reels/60-Second Reel Script (Hinglish .mp4
-edited reels/marketing reels/Interview to Offer 1.MOV.mp4
-edited reels/motion graphics/ep 6.mp4
-edited reels/motion graphics/reel 1 sample.mp4
-edited reels/motion graphics/why pravika ep 7.mp4
+# Ignore heavy video directory (videos hosted on Vimeo CDN)
+edited reels/
+edited\ reels/
 
 # Ignore system/log files
 *.log
