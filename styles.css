@@ -49,8 +49,9 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  color-scheme: dark !important;
+  background-color: #09090b !important;
+  color: #f4f4f5 !important;
   overflow-x: hidden;
 }
 
@@ -58,7 +59,9 @@ body {
   font-family: var(--font-primary);
   line-height: 1.6;
   overflow-x: hidden;
-  background-color: var(--bg-primary);
+  color-scheme: dark !important;
+  background-color: #09090b !important;
+  color: #f4f4f5 !important;
 }
 
 a {
@@ -596,6 +599,9 @@ button, input, select, textarea {
   cursor: pointer;
   overflow: hidden;
   padding: 8px;
+  background: rgba(18, 18, 20, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #f4f4f5 !important;
 }
 
 .showcase-card.landscape {
@@ -610,6 +616,7 @@ button, input, select, textarea {
   height: 100%;
   overflow: hidden;
   border-radius: 12px;
+  background: #121214 !important;
 }
 
 .video-preview-wrap {
@@ -687,15 +694,16 @@ button, input, select, textarea {
 
 .card-details {
   padding: 1.25rem;
-  background: rgba(18, 18, 20, 0.85);
-  border-top: 1px solid var(--border-color);
+  background: #18181b !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
   min-height: 108px;
+  color: #f4f4f5 !important;
 }
 
 .card-category {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--accent-cyan);
+  color: var(--accent-cyan) !important;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   display: block;
@@ -709,11 +717,12 @@ button, input, select, textarea {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: #f4f4f5 !important;
 }
 
 .card-desc {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #a1a1aa !important;
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
