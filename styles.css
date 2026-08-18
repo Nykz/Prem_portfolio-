@@ -632,14 +632,16 @@ button, input, select, textarea {
   height: calc(100% - 100px);
 }
 
-.video-preview-wrap video {
+.video-preview-wrap video,
+.preview-thumbnail {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform var(--transition-slow);
 }
 
-.showcase-card:hover video {
+.showcase-card:hover video,
+.showcase-card:hover .preview-thumbnail {
   transform: scale(1.05);
 }
 
@@ -1505,9 +1507,11 @@ select.form-input {
   aspect-ratio: 9/16;
 }
 
-.modal-video-wrapper video {
+.modal-video-wrapper video,
+.modal-video-wrapper iframe {
   width: 100%;
   height: 100%;
+  border: none;
   object-fit: contain;
 }
 

@@ -389,11 +389,11 @@ function loadVideoShowcase() {
 
 // 3.5. Dynamic Featured Reel Fetch & Rendering
 function loadFeaturedReel() {
-  const videoEl = document.getElementById("hero-bg-video");
+  const container = document.querySelector(".video-container");
   const titleEl = document.getElementById("featured-title");
   const metaEl = document.getElementById("featured-meta");
   
-  if (!videoEl || !titleEl || !metaEl) return;
+  if (!container || !titleEl || !metaEl) return;
 
   fetch("data/featured.json?t=" + Date.now())
     .then(res => {
@@ -401,22 +401,19 @@ function loadFeaturedReel() {
       return res.json();
     })
     .then(data => {
-      if (data.path) {
-        const encodedPath = encodeURI(data.path);
-        let source = videoEl.querySelector("source");
-        if (source) {
-          source.src = encodedPath;
-        } else {
-          videoEl.src = encodedPath;
-        }
+      if (data.vimeo_id) {
+        container.innerHTML = `
+          <iframe src="https://player.vimeo.com/video/${data.vimeo_id}?autopause=0&autoplay=1&background=1&loop=1&muted=1&byline=0&title=0&portrait=0" 
+                  frameborder="0" allow="autoplay; fullscreen" allowfullscreen 
+                  style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;"></iframe>
+          <div class="video-overlay-tint"></div>
+        `;
         titleEl.textContent = data.title;
         metaEl.textContent = data.meta;
-        videoEl.load();
-        videoEl.play().catch(() => {});
       }
     })
     .catch(err => {
-      console.warn("Dynamic featured load blocked. Defaulting to HTML static values: ", err);
+      console.warn("Dynamic featured load fallback: ", err);
     });
 }
 
@@ -427,7 +424,6 @@ function initShowcase() {
   const prevBtn = document.querySelector(".carousel-nav-btn.prev");
   const nextBtn = document.querySelector(".carousel-nav-btn.next");
   const modal = document.getElementById("video-modal");
-  const modalVideo = document.getElementById("modal-video-player");
   const modalClose = document.querySelector(".modal-close");
   const modalTitle = document.querySelector(".modal-title");
   const modalCategory = document.querySelector(".modal-category");
@@ -457,19 +453,17 @@ function initShowcase() {
       const card = document.createElement("div");
       card.className = "showcase-card glass-card";
       
-      // Determine if cinematic for card sizing class
-      if (item.category === "cinematic") {
+      // Determine if landscape (16:9) or cinematic
+      if (item.isLandscape || item.category === "cinematic") {
         card.classList.add("landscape");
       }
 
-      const encodedPath = encodeURI(item.path);
+      const thumbUrl = item.thumbnail || `https://i.vimeocdn.com/video/2191361998-efecfc74c6d860d5dd70ed2beeeab3ac1ebfa7c20c02ec0ff10a88009dfac7a8-d_640x360`;
 
       card.innerHTML = `
         <div class="card-inner">
           <div class="video-preview-wrap">
-            <video class="preview-video" loop muted playsinline preload="metadata">
-              <source src="${encodedPath}#t=0.001" type="video/mp4">
-            </video>
+            <img class="preview-thumbnail" src="${thumbUrl}" alt="${item.title}" loading="lazy">
             <div class="preview-overlay">
               <div class="play-icon-wrap">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
@@ -483,24 +477,6 @@ function initShowcase() {
           </div>
         </div>
       `;
-
-      // Hover to preview video logic
-      const video = card.querySelector(".preview-video");
-      
-      card.addEventListener("mouseenter", () => {
-        video.preload = "auto";
-        const playPromise = video.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(error => {
-            // Auto-play was prevented (safe catch)
-          });
-        }
-      });
-
-      card.addEventListener("mouseleave", () => {
-        video.pause();
-        video.currentTime = 0;
-      });
 
       // Click to open video in Lightbox modal
       card.addEventListener("click", () => {
@@ -529,46 +505,43 @@ function initShowcase() {
     return mapping[slug] || slug;
   }
 
-  // Modal Open Handler
+  // Modal Open Handler (Vimeo Player Embed)
   function openVideoModal(item) {
-    modalVideo.pause();
+    const modalWrapper = document.querySelector(".modal-video-wrapper");
     modalLoader.style.display = "block";
-    modalVideo.src = encodeURI(item.path);
+    
+    const vimeoId = item.vimeo_id || (item.id ? item.id : "1219224540");
+
+    modalWrapper.innerHTML = `
+      <iframe id="modal-vimeo-iframe" 
+              src="https://player.vimeo.com/video/${vimeoId}?autoplay=1&title=0&byline=0&portrait=0&color=00f2fe" 
+              width="100%" height="100%" frameborder="0" 
+              allow="autoplay; fullscreen; picture-in-picture" allowfullscreen
+              style="width:100%;height:100%;border:none;border-radius:12px;"></iframe>
+    `;
+
     modalTitle.textContent = item.title;
     modalCategory.textContent = getPrettyCategoryName(item.category);
     
+    if (item.isLandscape || item.category === "cinematic") {
+      modalWrapper.classList.remove("vertical-aspect");
+    } else {
+      modalWrapper.classList.add("vertical-aspect");
+    }
+
     modal.classList.add("active");
     document.body.classList.add("no-scroll");
-
-    // Once metadata is loaded, adjust layout dimensions dynamically
-    modalVideo.addEventListener("loadedmetadata", onMetadataLoaded);
-    modalVideo.load();
-    modalVideo.play().then(() => {
-      modalLoader.style.display = "none";
-    }).catch(() => {
-      modalLoader.style.display = "none";
-    });
-  }
-
-  function onMetadataLoaded() {
-    const width = modalVideo.videoWidth;
-    const height = modalVideo.videoHeight;
-    const wrapper = document.querySelector(".modal-video-wrapper");
-    
-    if (height > width) {
-      wrapper.classList.add("vertical-aspect");
-    } else {
-      wrapper.classList.remove("vertical-aspect");
-    }
+    modalLoader.style.display = "none";
   }
 
   // Modal Close Handler
   function closeVideoModal() {
     modal.classList.remove("active");
     document.body.classList.remove("no-scroll");
-    modalVideo.pause();
-    modalVideo.src = "";
-    modalVideo.removeEventListener("loadedmetadata", onMetadataLoaded);
+    const modalWrapper = document.querySelector(".modal-video-wrapper");
+    if (modalWrapper) {
+      modalWrapper.innerHTML = `<div class="modal-loader"></div>`;
+    }
   }
 
   modalClose.addEventListener("click", closeVideoModal);
